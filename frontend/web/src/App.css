@@ -1,0 +1,901 @@
+/* App.css */
+:root {
+  --military-dark: #2a3a2e;
+  --military-medium: #4a5d45;
+  --military-light: #6b7f6c;
+  --military-accent: #8b9865;
+  --military-highlight: #b5b991;
+  --military-text: #e0e0e0;
+  --military-text-dark: #1a1a1a;
+  --military-border: #5a5a5a;
+  --military-success: #4c8b4c;
+  --military-warning: #b5892a;
+  --military-danger: #8b2a2a;
+}
+
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  background-color: var(--military-dark);
+  color: var(--military-text);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header Styles */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--military-medium);
+  border-bottom: 2px solid var(--military-accent);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background-color: var(--military-accent);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.helmet-icon {
+  width: 24px;
+  height: 24px;
+  background-color: var(--military-dark);
+  clip-path: polygon(50% 0%, 90% 20%, 90% 70%, 50% 90%, 10% 70%, 10% 20%);
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo h1 span {
+  color: var(--military-accent);
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-left: 1rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Button Styles */
+.military-button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--military-border);
+  background-color: var(--military-medium);
+  color: var(--military-text);
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.military-button:hover {
+  background-color: var(--military-light);
+  border-color: var(--military-accent);
+}
+
+.military-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.military-button.primary {
+  background-color: var(--military-accent);
+  color: var(--military-text-dark);
+}
+
+.military-button.primary:hover {
+  background-color: var(--military-highlight);
+}
+
+.military-button.success {
+  background-color: var(--military-success);
+  color: white;
+}
+
+.military-button.danger {
+  background-color: var(--military-danger);
+  color: white;
+}
+
+.military-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: 0.5s;
+}
+
+.military-button:hover::after {
+  left: 100%;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 1rem;
+}
+
+.dashboard-panels {
+  display: flex;
+  gap: 1rem;
+}
+
+.left-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.right-panel {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-section {
+  padding: 1rem;
+}
+
+.military-card {
+  background-color: var(--military-medium);
+  border: 1px solid var(--military-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.stat-item {
+  background-color: var(--military-dark);
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid var(--military-border);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--military-accent);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Supply Map */
+.supply-map {
+  position: relative;
+  height: 300px;
+  background-color: var(--military-dark);
+  border: 1px solid var(--military-border);
+  margin-top: 1rem;
+}
+
+.map-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.map-node {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: var(--military-accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.map-node:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.map-node.operational {
+  background-color: var(--military-success);
+}
+
+.map-node.damaged {
+  background-color: var(--military-warning);
+}
+
+.map-node.critical {
+  background-color: var(--military-danger);
+}
+
+.node-icon {
+  width: 20px;
+  height: 20px;
+  margin: 5px;
+  background-color: var(--military-dark);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.map-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.color-box {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+}
+
+.color-box.operational {
+  background-color: var(--military-success);
+}
+
+.color-box.damaged {
+  background-color: var(--military-warning);
+}
+
+.color-box.critical {
+  background-color: var(--military-danger);
+}
+
+/* Announcements */
+.announcements-list {
+  margin-top: 1rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.announcement-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--military-border);
+  gap: 1rem;
+}
+
+.announcement-icon {
+  width: 20px;
+  height: 20px;
+  background-color: var(--military-accent);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.announcement-text {
+  flex: 1;
+}
+
+.announcement-time {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* Supply Table */
+.supply-table {
+  margin-top: 1rem;
+}
+
+.table-header {
+  display: flex;
+  background-color: var(--military-dark);
+  border: 1px solid var(--military-border);
+  font-weight: bold;
+}
+
+.header-cell {
+  padding: 0.5rem 1rem;
+  flex: 1;
+  text-align: left;
+}
+
+.table-row {
+  display: flex;
+  border: 1px solid var(--military-border);
+  border-top: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.table-row:hover {
+  background-color: var(--military-light);
+}
+
+.table-row.operational {
+  border-left: 3px solid var(--military-success);
+}
+
+.table-row.damaged {
+  border-left: 3px solid var(--military-warning);
+}
+
+.table-row.critical {
+  border-left: 3px solid var(--military-danger);
+}
+
+.table-cell {
+  padding: 0.5rem 1rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.line-id {
+  font-family: monospace;
+  color: var(--military-accent);
+}
+
+.status-badge {
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.status-badge.operational {
+  background-color: var(--military-success);
+  color: white;
+}
+
+.status-badge.damaged {
+  background-color: var(--military-warning);
+  color: var(--military-text-dark);
+}
+
+.status-badge.critical {
+  background-color: var(--military-danger);
+  color: white;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.no-supplies {
+  padding: 2rem;
+  text-align: center;
+  border: 1px dashed var(--military-border);
+  margin-top: 1rem;
+}
+
+.no-supplies-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 1rem;
+  background-color: var(--military-dark);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+}
+
+/* FHE Badge */
+.fhe-badge {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  background-color: var(--military-accent);
+  color: var(--military-text-dark);
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-left: 1rem;
+}
+
+/* Loading Screen */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.military-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--military-border);
+  border-top-color: var(--military-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.create-modal, .supply-detail-modal {
+  width: 600px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--military-border);
+}
+
+.modal-header h2 {
+  margin: 0;
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--military-text);
+}
+
+.modal-body {
+  padding: 1rem 0;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--military-border);
+}
+
+.fhe-notice-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--military-dark);
+  border: 1px solid var(--military-accent);
+  margin-bottom: 1rem;
+}
+
+.key-icon {
+  width: 30px;
+  height: 30px;
+  background-color: var(--military-accent);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.military-input {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: var(--military-dark);
+  border: 1px solid var(--military-border);
+  color: var(--military-text);
+  font-family: 'Courier New', monospace;
+}
+
+.military-select {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: var(--military-dark);
+  border: 1px solid var(--military-border);
+  color: var(--military-text);
+  font-family: 'Courier New', monospace;
+}
+
+.strength-control {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.military-slider {
+  flex: 1;
+  height: 8px;
+  -webkit-appearance: none;
+  background: var(--military-dark);
+  outline: none;
+  border: 1px solid var(--military-border);
+}
+
+.military-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--military-accent);
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.strength-value {
+  width: 50px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.encryption-preview {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: var(--military-dark);
+  border: 1px solid var(--military-border);
+}
+
+.preview-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.plain-data, .encrypted-data {
+  flex: 1;
+  padding: 1rem;
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+.plain-data span, .encrypted-data span {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.plain-data div, .encrypted-data div {
+  font-family: monospace;
+  word-break: break-all;
+}
+
+.encryption-arrow {
+  padding: 0 1rem;
+  font-size: 1.5rem;
+}
+
+.supply-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.info-item span {
+  font-weight: bold;
+}
+
+.encrypted-data-section {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: var(--military-dark);
+  border: 1px solid var(--military-border);
+}
+
+.encrypted-data {
+  font-family: monospace;
+  word-break: break-all;
+  margin: 1rem 0;
+  padding: 1rem;
+  background-color: rgba(0,0,0,0.2);
+}
+
+.fhe-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  background-color: var(--military-dark);
+  border: 1px solid var(--military-accent);
+  border-radius: 3px;
+  margin-bottom: 1rem;
+}
+
+.fhe-icon {
+  width: 16px;
+  height: 16px;
+  background-color: var(--military-accent);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.decrypted-data-section {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--military-dark);
+  border: 1px solid var(--military-success);
+}
+
+.strength-meter {
+  height: 30px;
+  background-color: var(--military-medium);
+  position: relative;
+  margin: 1rem 0;
+}
+
+.meter-fill {
+  height: 100%;
+  background-color: var(--military-success);
+  transition: width 0.5s;
+}
+
+.meter-value {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.decryption-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--military-highlight);
+}
+
+.warning-icon {
+  width: 16px;
+  height: 16px;
+  background-color: var(--military-warning);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.decrypt-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--military-border);
+  border-top-color: var(--military-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Transaction Modal */
+.transaction-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.transaction-content {
+  padding: 2rem;
+  text-align: center;
+  max-width: 400px;
+}
+
+.transaction-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.transaction-icon.pending {
+  border: 3px solid var(--military-warning);
+}
+
+.transaction-icon.success {
+  border: 3px solid var(--military-success);
+  background-color: rgba(76, 139, 76, 0.2);
+}
+
+.transaction-icon.error {
+  border: 3px solid var(--military-danger);
+  background-color: rgba(139, 42, 42, 0.2);
+}
+
+.check-icon {
+  width: 30px;
+  height: 30px;
+  background-color: var(--military-success);
+  clip-path: polygon(20% 50%, 40% 70%, 80% 30%, 100% 50%, 40% 90%, 0% 60%);
+}
+
+.error-icon {
+  width: 30px;
+  height: 30px;
+  background-color: var(--military-danger);
+  clip-path: polygon(20% 20%, 80% 20%, 80% 80%, 20% 80%);
+}
+
+.transaction-message {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* Footer */
+.app-footer {
+  padding: 1rem 2rem;
+  background-color: var(--military-medium);
+  border-top: 2px solid var(--military-accent);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand p {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-link {
+  color: var(--military-text);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.footer-link:hover {
+  color: var(--military-accent);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--military-border);
+}
+
+.copyright {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* Tooltip */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--military-dark);
+  color: var(--military-text);
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-panels {
+    flex-direction: column;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .supply-info {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
